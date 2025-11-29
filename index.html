@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Happy Birthday — Neighbor & Brother</title>
+    <style>
+        :root {
+            --bg1: linear-gradient(120deg, #0f172a, #06263b 40%, #0a2540 100%);
+            --gold: #ffd166;
+            --accent: #7c3aed;
+            --glass: rgba(255, 255, 255, 0.06);
+            --card: rgba(255, 255, 255, 0.03);
+            --max-w: 1000px;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            color: #fff
+        }
+
+        body {
+            background: var(--bg1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+        }
+
+        .stage {
+            width: 100%;
+            max-width: var(--max-w);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(2, 6, 23, 0.6);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 28px;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            width: 84px;
+            height: 84px;
+            border-radius: 50%;
+            background: conic-gradient(from 180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255, 255, 255, 0.06);
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden
+        }
+
+        .badge::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            box-shadow: inset 0 -8px 40px rgba(0, 0, 0, 0.35)
+        }
+
+        .badge h1 {
+            margin: 0;
+            font-size: 20px;
+            letter-spacing: 1px;
+            color: var(--gold)
+        }
+
+        .title {
+            flex: 1
+        }
+
+        .title h2 {
+            margin: 0;
+            font-size: 28px;
+            line-height: 1.05
+        }
+
+        .title p {
+            opacity: 0.9;
+            margin: 6px 0 0
+        }
+
+        main {
+            display: flex;
+            gap: 20px;
+            align-items: stretch
+        }
+
+        .card {
+            flex: 1;
+            background: var(--card);
+            padding: 22px;
+            border-radius: 14px;
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+
+        .message {
+            font-size: 18px;
+            line-height: 1.5;
+            color: #fff;
+            margin-bottom: 16px
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            background: linear-gradient(90deg, var(--accent), #4f46e5);
+            color: white;
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.14);
+        }
+
+        .gold-btn {
+            background: linear-gradient(90deg, var(--gold), #ffb703);
+            color: #082032
+        }
+
+        .sparkles {
+            height: 140px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column
+        }
+
+        .name-big {
+            font-size: 44px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin: 6px 0
+        }
+
+        .subtitle {
+            opacity: 0.9
+        }
+
+        /* confetti canvas covers the stage */
+        #confetti {
+            position: absolute;
+            inset: 0;
+            pointer-events: none
+        }
+
+        footer {
+            margin-top: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center
+        }
+
+        /* responsive */
+        @media (max-width:800px) {
+            main {
+                flex-direction: column
+            }
+
+            .name-big {
+                font-size: 34px
+            }
+        }
+
+        /* little decorative ribbons */
+        .ribbon {
+            position: absolute;
+            top: 8px;
+            right: 12px;
+            background: linear-gradient(90deg, #ffd166, #ff9f1c);
+            padding: 8px 12px;
+            border-radius: 10px;
+            color: #042a2b;
+            font-weight: 800;
+            transform: rotate(6deg);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25)
+        }
+
+        /* subtle firework bursts */
+        .firework {
+            position: absolute;
+            filter: blur(4px);
+            opacity: 0.9
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stage" id="stage">
+        <canvas id="confetti"></canvas>
+        <div class="ribbon" id="ribbon">Today’s Grand Celebration</div>
+
+        <header>
+            <div class="badge">
+                <h1>🎉</h1>
+            </div>
+            <div class="title">
+                <h2 id="heading">Happy Birthday, Neighbour & Brother!</h2>
+                <p id="subhead">A day of joy, music and warm wishes — made extra grand.</p>
+            </div>
+        </header>
+
+        <main>
+            <section class="card">
+                <div class="sparkles">
+                    <div class="name-big" id="bigName">Neighbor & Brother</div>
+                    <div class="subtitle" id="line">Wishing you brightness, laughter and everything golden today.</div>
+                </div>
+
+                <div class="message" id="message">
+                    <!-- message filled by JS -->
+                </div>
+
+                <div class="row">
+                    <button class="btn" id="playBtn">Play Celebration Tune</button>
+                    <button class="btn gold-btn" id="confettiBtn">Trigger Confetti ✨</button>
+                    <button class="btn" id="photoBtn">Toggle Photo Frame</button>
+                </div>
+
+                <div id="photoFrame"
+                    style="margin-top:14px;display:none;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.04)">
+                    <div
+                        style="padding:12px;background:linear-gradient(90deg, rgba(0,0,0,0.2), rgba(255,255,255,0.02));">
+                        <strong><img src="./imole1.jpeg" alt=""></strong>
+                    </div>
+                    <div
+                        style="height:00px;background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(255,255,255,0.02));display:flex;align-items:center;justify-content:center">
+                        </div>
+                </div>
+            </section>
+
+            <aside class="card"
+                style="width:360px;min-width:260px;display:flex;flex-direction:column;justify-content:space-between">
+                <div>
+                    <h3 style="margin:0 0 8px 0">A personal note</h3>
+                    <p style="opacity:0.95">From the whole street: we celebrate you today. Thank you for your warmth,
+                        laughter and for being like family.</p>
+                </div>
+
+                <div style="margin-top:12px">
+                    <img src="./imole2.jpeg" alt="" height="350px" width="400px">
+                </div>
+
+                <div style="margin-top:16px;text-align:center;opacity:0.9;font-weight:700">Made with ❤️ for the best
+                    neighbours & siblings</div>
+            </aside>
+        </main>
+
+        <footer>
+            <div style="opacity:0.9">Powered by warm wishes</div>
+            <div style="opacity:0.8;font-size:13px">Open this file in any modern browser</div>
+        </footer>
+
+    </div>
+
+    <script>
+        // -- CONFIG: put names here or as data attributes on #stage
+        const stage = document.getElementById('stage');
+        // default placeholders - change these to the real names
+        stage.dataset.neighbor = 'Imole';
+        stage.dataset.brother = '';
+
+
+        const neighbor = stage.dataset.neighbor;
+        const brother = stage.dataset.brother;
+
+        // Build the message using both names
+        const bigNameEl = document.getElementById('bigName');
+        bigNameEl.textContent = neighbor;
+
+
+        const messageEl = document.getElementById('message');
+        messageEl.innerHTML = `
+      <strong>Dear ${neighbor} (Neighbour) and ${brother} (Brother),</strong>
+      <br><br>
+      Today we throw confetti, light the skies and sing at the top of our lungs — because you both bring so much light into our lives. May this year arrive with golden opportunities, health, laughter and memories to treasure. From everyone next door and close to heart: happy, happy birthday! 🎂✨<br><br><strong>— From Ayodele (5G)</strong>
+    `;
+
+        // Play a short celebration tune using Web Audio API (no external files)
+        const playBtn = document.getElementById('playBtn');
+        let audioCtx;
+        playBtn.addEventListener('click', () => {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = audioCtx.currentTime;
+                const o = audioCtx.createOscillator();
+                const g = audioCtx.createGain();
+                o.type = 'sine';
+                o.frequency.setValueAtTime(440, now);
+                g.gain.setValueAtTime(0.0001, now);
+                g.gain.exponentialRampToValueAtTime(0.3, now + 0.02);
+                o.connect(g).connect(audioCtx.destination);
+
+                // a short melody
+                const notes = [440, 440, 494, 440, 587, 523];
+                let t = now;
+                o.start(now);
+                notes.forEach((n, i) => {
+                    o.frequency.setValueAtTime(n, t + i * 0.25);
+                });
+                // fade out
+                g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+                o.stop(now + 2.3);
+            } else if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        });
+
+        // Simple confetti animation (canvas)
+        const confettiBtn = document.getElementById('confettiBtn');
+        const canvas = document.getElementById('confetti');
+        const ctx = canvas.getContext('2d');
+        let W, H, confettis = [];
+
+        function resize() {
+            W = canvas.width = stage.clientWidth;
+            H = canvas.height = stage.clientHeight;
+        }
+        window.addEventListener('resize', resize);
+        resize();
+
+        function random(min, max) { return Math.random() * (max - min) + min }
+        function makeConfetti() {
+            for (let i = 0; i < 80; i++) {
+                confettis.push({ x: random(0, W), y: random(-H, 0), size: random(6, 12), vx: random(-1, 1), vy: random(1, 4), angle: random(0, 360), spin: random(-0.2, 0.2), color: `hsl(${Math.floor(random(0, 360))} 80% 60%)` });
+            }
+        }
+        function draw() {
+            ctx.clearRect(0, 0, W, H);
+            for (let c of confettis) {
+                c.x += c.vx; c.y += c.vy; c.angle += c.spin; c.vy += 0.03;
+                ctx.save(); ctx.translate(c.x, c.y); ctx.rotate(c.angle);
+                ctx.fillStyle = c.color; ctx.fillRect(-c.size / 2, -c.size / 2, c.size, c.size * 0.6);
+                ctx.restore();
+            }
+            confettis = confettis.filter(c => c.y < H + 50);
+            requestAnimationFrame(draw);
+        }
+        draw();
+
+        confettiBtn.addEventListener('click', () => { makeConfetti(); });
+
+        // Toggle photo frame
+        const photoBtn = document.getElementById('photoBtn');
+        const photoFrame = document.getElementById('photoFrame');
+        photoBtn.addEventListener('click', () => { photoFrame.style.display = photoFrame.style.display === 'none' ? 'block' : 'none'; });
+
+        // small decorative firework bursts using particles
+        (function sparkles() {
+            const ribbon = document.getElementById('ribbon');
+            let i = 0;
+            setInterval(() => {
+                ribbon.style.transform = `rotate(${4 * Math.sin(i / 10)}deg)`;
+                i++;
+            }, 80);
+        })();
+
+        // Accessibility: keyboard trigger for confetti
+        window.addEventListener('keydown', (e) => { if (e.key === 'c' || e.key === 'C') makeConfetti(); });
+
+        // If you want to change names without editing HTML, you can call this in the console:
+        // document.getElementById('stage').dataset.neighbor = 'Name1'; document.getElementById('stage').dataset.brother = 'Name2'; location.reload();
+    </script>
+</body>
+
+</html>
